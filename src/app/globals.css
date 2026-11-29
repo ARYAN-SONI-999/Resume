@@ -4,6 +4,7 @@
 
 html {
   font-size: 85%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -11,13 +12,14 @@ body {
   color: #4b5563;
   /* gray-600 */
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  overflow-x: hidden;
 }
 
-/* Also ensure links and buttons don't bring it back */
+/* Optimize touch targets and responsiveness on mobile */
 a,
 button,
 [role="button"] {
-  /* cursor: none !important; */
+  touch-action: manipulation;
 }
 
 :root.dark body {

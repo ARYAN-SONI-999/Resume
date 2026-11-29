@@ -290,37 +290,37 @@ const Contact = () => {
                 visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.5, ease: "easeOut" } }
             }}
         >
-            <div className="container mx-auto px-4 max-w-4xl">
+            <div className="container mx-auto px-3 sm:px-4 max-w-4xl">
                 <SectionHeading>Contact</SectionHeading>
 
-                <div className="flex flex-col items-start gap-12 mt-8">
+                <div className="flex flex-col items-start gap-8 sm:gap-12 mt-6 sm:mt-8">
                     <div className="space-y-4 max-w-2xl">
-                        <h2 className="text-4xl md:text-5xl font-instrument italic font-normal text-gray-900 dark:text-white tracking-tight leading-tight transition-colors">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-instrument italic font-normal text-gray-900 dark:text-white tracking-tight leading-tight transition-colors">
                             Let's build something <br />
                             <span className="text-gray-400 dark:text-zinc-500 font-inter not-italic font-light">extraordinary <ShimmeringText text="together." className="font-instrument italic font-normal text-gray-900 dark:text-white inline-block" /></span>
                         </h2>
                     </div>
 
-                    <div className="w-full space-y-10">
+                    <div className="w-full space-y-8 sm:space-y-10">
                         {/* 1. Social Links */}
                         <div className="space-y-4">
                             <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-zinc-400 block ml-1">
                                 Social Links
                             </span>
-                            <div className="flex flex-wrap items-center gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                                 {socialLinks.map((link) => (
                                     <SocialPill key={link.id} link={link} />
                                 ))}
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
                             {/* 2. Meeting */}
                             <div className="space-y-4">
                                 <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-zinc-400 block ml-1">
                                     Meeting
                                 </span>
-                                <div className="flex flex-wrap items-center gap-3">
+                                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                                     {meetingLinks.map((link) => (
                                         <SocialPill key={link.id} link={link} />
                                     ))}
@@ -332,7 +332,7 @@ const Contact = () => {
                                 <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-zinc-400 block ml-1">
                                     Resume
                                 </span>
-                                <div className="flex flex-wrap items-center gap-3">
+                                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                                     {resumeLinks.map((link) => (
                                         <SocialPill key={link.id} link={link} />
                                     ))}
@@ -343,7 +343,7 @@ const Contact = () => {
                                 <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-zinc-400 block ml-1">
                                     Texting
                                 </span>
-                                <div className="flex flex-wrap items-center gap-3">
+                                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                                     {texting.map((link) => (
                                         <SocialPill key={link.id} link={link} />
                                     ))}

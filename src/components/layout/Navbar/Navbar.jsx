@@ -43,10 +43,10 @@ const Navbar = () => {
     return (
         <>
             <motion.nav
-                className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 w-full pointer-events-none"
+                className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-3 sm:py-6 w-full pointer-events-none"
             >
                 {/* Left: Animated Calligraphy "TN" Logo */}
-                <div className="pointer-events-auto px-4 py-2 rounded-full transition-colors duration-300">
+                <div className="pointer-events-auto px-2 sm:px-4 py-2 rounded-full transition-colors duration-300">
                     <Link href="/" className="flex items-center cursor-pointer hover:opacity-80 transition-opacity">
                         <Logo />
                     </Link>

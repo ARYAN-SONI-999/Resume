@@ -220,7 +220,7 @@ const ProjectDetailsModal = ({ project, shortTitle, stackItems, isOpen, onClose 
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-99999 flex items-center justify-center p-4 md:p-6 overflow-y-auto">
+                <div className="fixed inset-0 z-99999 flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-y-auto">
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -236,10 +236,10 @@ const ProjectDetailsModal = ({ project, shortTitle, stackItems, isOpen, onClose 
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className="relative w-full max-w-3xl bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-3xl shadow-2xl overflow-hidden z-10 my-6 max-h-[90vh] flex flex-col"
+                        className="relative w-full max-w-3xl bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 my-4 sm:my-6 max-h-[92vh] sm:max-h-[90vh] flex flex-col"
                     >
                         {/* Header Banner / Image Viewer */}
-                        <div className="relative w-full h-56 md:h-72 bg-zinc-950 flex flex-col justify-between p-4 md:p-6 shrink-0 overflow-hidden border-b border-zinc-800">
+                        <div className="relative w-full h-44 sm:h-56 md:h-72 bg-zinc-950 flex flex-col justify-between p-3.5 sm:p-4 md:p-6 shrink-0 overflow-hidden border-b border-zinc-800">
                             {currentImg ? (
                                 <div className="absolute inset-0 w-full h-full bg-zinc-950 flex items-center justify-center">
                                     <Image
@@ -353,16 +353,16 @@ const ProjectDetailsModal = ({ project, shortTitle, stackItems, isOpen, onClose 
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="p-4 md:p-6 bg-zinc-950/80 border-t border-zinc-800 flex items-center justify-between shrink-0 gap-3">
-                            <div className="flex flex-wrap items-center gap-3">
+                        <div className="p-3.5 sm:p-4 md:p-6 bg-zinc-950/80 border-t border-zinc-800 flex items-center justify-between shrink-0 gap-3">
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                                 {project.live && (
                                     <a
                                         href={project.live}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition-all shadow-md hover:scale-105"
+                                        className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition-all shadow-md hover:scale-105"
                                     >
-                                        <ExternalLink size={15} /> Deployed Website
+                                        <ExternalLink size={14} /> Deployed Website
                                     </a>
                                 )}
                                 {project.github && (
@@ -370,16 +370,16 @@ const ProjectDetailsModal = ({ project, shortTitle, stackItems, isOpen, onClose 
                                         href={project.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs transition-all border border-zinc-700"
+                                        className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs transition-all border border-zinc-700"
                                     >
-                                        <Github size={15} /> View Code on GitHub
+                                        <Github size={14} /> View Code on GitHub
                                     </a>
                                 )}
                             </div>
 
                             <button
                                 onClick={onClose}
-                                className="px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                                className="hidden sm:block px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
                             >
                                 Close [ESC]
                             </button>

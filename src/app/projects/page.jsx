@@ -28,15 +28,15 @@ export default function AllProjects() {
     };
 
     return (
-        <div className="min-h-screen pt-5">
-            <div className="max-w-4xl mx-auto px-6">
+        <div className="min-h-screen pt-2 sm:pt-5">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
 
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-24 border-b border-black/5 dark:border-white/5 pb-10">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 sm:gap-8 mb-12 sm:mb-24 border-b border-black/5 dark:border-white/5 pb-8 sm:pb-10">
                     <div className="space-y-4 max-w-2xl">
                         <Link
                             href="/"
-                            className="group inline-flex items-center gap-2 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors text-sm font-medium mb-4"
+                            className="group inline-flex items-center gap-2 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors text-sm font-medium mb-2 sm:mb-4"
                         >
                             <span className="p-1 rounded-full bg-zinc-100 dark:bg-zinc-800 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700 transition-colors">
                                 <ArrowLeft size={14} />
@@ -52,7 +52,7 @@ export default function AllProjects() {
                             <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-zinc-400 dark:text-zinc-500 block mb-2">
                                 Portfolio Archive
                             </span>
-                            <h1 className="text-5xl md:text-7xl font-instrument italic font-normal text-zinc-900 dark:text-white tracking-tight leading-[1.1]">
+                            <h1 className="text-4xl sm:text-5xl md:text-7xl font-instrument italic font-normal text-zinc-900 dark:text-white tracking-tight leading-[1.1]">
                                 All <span className="font-inter not-italic font-bold text-zinc-500 dark:text-zinc-400">Projects</span>
                             </h1>
                         </motion.div>
@@ -61,7 +61,7 @@ export default function AllProjects() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1, duration: 0.7 }}
-                            className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-light"
+                            className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-light"
                         >
                             A curated collection of shipping web applications, experiments, and digital craftsmanship.
                         </motion.p>
@@ -73,7 +73,7 @@ export default function AllProjects() {
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-16 md:gap-y-24"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-10 sm:gap-y-16 md:gap-y-24"
                 >
                     {projects.map((project, index) => (
                         <motion.div key={project.id} variants={itemVariants}>

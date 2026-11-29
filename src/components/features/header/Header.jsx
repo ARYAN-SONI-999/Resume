@@ -43,7 +43,7 @@ const Header = () => {
             className="relative mb-20"
         >
             {/* Banner Image - Optimized */}
-            <div className="w-full h-64 rounded-4xl overflow-hidden relative border border-black/5 dark:border-white/10 bg-black transition-all duration-500 group">
+            <div className="w-full h-44 sm:h-64 rounded-3xl sm:rounded-4xl overflow-hidden relative border border-black/5 dark:border-white/10 bg-black transition-all duration-500 group">
                 <Image
                     src="https://i.pinimg.com/736x/11/9c/11/119c118d2ecd8ec3a3d1e131e3060e4c.jpg"
                     alt="Header Banner"
@@ -56,14 +56,14 @@ const Header = () => {
             </div>
 
             {/* Profile Info & Badge Overlay */}
-            <div className="relative -mt-24 px-2 flex flex-col items-start translate-z-10">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between w-full gap-6">
+            <div className="relative -mt-16 sm:-mt-24 px-2 flex flex-col items-start translate-z-10">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between w-full gap-4 sm:gap-6">
                     {/* Profile Picture - Optimized */}
                     <motion.div
                         initial={{ scale: 0.9, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.5, type: "spring", stiffness: 200 }}
-                        className="w-36 h-36 md:w-44 md:h-44 rounded-full border-[6px] border-[#FDFCF8] dark:border-[#09090b] shadow-2xl overflow-hidden bg-white dark:bg-zinc-900 relative z-10 ring-1 ring-black/5 dark:ring-white/10"
+                        className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full border-4 sm:border-[6px] border-[#FDFCF8] dark:border-[#09090b] shadow-2xl overflow-hidden bg-white dark:bg-zinc-900 relative z-10 ring-1 ring-black/5 dark:ring-white/10"
                     >
                         <Image
                             src="/Profile.jpg"
@@ -81,21 +81,21 @@ const Header = () => {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.4, duration: 1 }}
-                        className="mb-4 sm:mb-2"
+                        className="mb-2 sm:mb-2"
                     >
-                        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/80 dark:bg-white/5 backdrop-blur-md border border-black/5 dark:border-white/5 shadow-sm">
+                        <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/80 dark:bg-white/5 backdrop-blur-md border border-black/5 dark:border-white/5 shadow-sm">
                             <div className="relative flex h-2 w-2">
                                 <div className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></div>
                                 <div className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></div>
                             </div>
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-zinc-400">Available For Work</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-zinc-400">Available For Work</span>
                         </div>
                     </motion.div>
                 </div>
 
                 {/* Name, Badge & Origin */}
-                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <h1 className="text-4xl md:text-6xl font-instrument italic font-normal text-gray-950 dark:text-white tracking-tight -ml-0.5">
+                <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-instrument italic font-normal text-gray-950 dark:text-white tracking-tight -ml-0.5">
                         Aryan Fichadiya
                     </h1>
                     <div className="flex items-center gap-3">
@@ -124,8 +124,8 @@ const Header = () => {
                 </div>
 
                 {/* Role & Bio */}
-                <div className="mt-10 w-full max-w-2xl">
-                    <h2 className="text-3xl sm:text-4xl font-instrument italic font-normal text-zinc-900 dark:text-white tracking-tight leading-[1.1] mb-8">
+                <div className="mt-6 sm:mt-10 w-full max-w-2xl">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-instrument italic font-normal text-zinc-900 dark:text-white tracking-tight leading-[1.15] sm:leading-[1.1] mb-6 sm:mb-8">
                         Building <span className="font-inter not-italic font-bold text-zinc-400 dark:text-zinc-600">Intelligent</span> <br />
                         <span className="text-zinc-400 dark:text-zinc-500 not-italic font-inter font-light">
                             <AnimatedTextSlider texts={[
@@ -137,8 +137,8 @@ const Header = () => {
                         </span>
                     </h2>
 
-                    <div className="space-y-6">
-                        <div className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 font-inter font-light leading-relaxed tracking-tight">
+                    <div className="space-y-4 sm:space-y-6">
+                        <div className="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 font-inter font-light leading-relaxed tracking-tight">
                             Currently a{" "}
                             <span className="text-zinc-900 dark:text-zinc-200 font-medium whitespace-nowrap">B.Tech CS (Data Science)</span>{" "}
                             student at{" "}
@@ -147,7 +147,7 @@ const Header = () => {
                             </span>
                         </div>
 
-                        <p className="text-base text-zinc-500 dark:text-zinc-500 font-inter font-light leading-relaxed max-w-xl">
+                        <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-500 font-inter font-light leading-relaxed max-w-xl">
                             Specializing in <span className="text-zinc-800 dark:text-zinc-300 font-medium">full-stack web development</span>, <span className="text-zinc-800 dark:text-zinc-300 font-medium">AI/ML integration</span>, and <span className="text-zinc-800 dark:text-zinc-300 font-medium">data analysis</span>. Passionate about building scalable software and AI-powered tools that solve real-world problems.
                         </p>
                     </div>

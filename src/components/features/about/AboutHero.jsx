@@ -43,7 +43,7 @@ const AboutHero = () => {
                     </motion.div>
 
                     {/* Dynamic Heading */}
-                    <h1 className="text-5xl w-full md:text-7xl lg:text-8xl font-inter font-bold tracking-tighter text-zinc-900 dark:text-white leading-[0.95] drop-shadow-sm">
+                    <h1 className="text-4xl sm:text-5xl w-full md:text-7xl lg:text-8xl font-inter font-bold tracking-tighter text-zinc-900 dark:text-white leading-[0.95] drop-shadow-sm">
                         <span className="block">From curious kid</span>
                         <span className="font-instrument italic font-normal text-zinc-500 dark:text-zinc-500">
                             to <span className="text-zinc-900 dark:text-white underline decoration-zinc-200 dark:decoration-zinc-800 decoration-2 underline-offset-4">shaping</span>
@@ -51,7 +51,7 @@ const AboutHero = () => {
                         <br className="hidden md:block" />
                         <span className="block mt-2 md:mt-0 w-full">
                             <AnimatedTextSlider
-                                className="text-2xl w-full md:text-3xl font-instrument italic text-zinc-600 dark:text-zinc-400 tracking-normal leading-relaxed py-1"
+                                className="text-xl sm:text-2xl w-full md:text-3xl font-instrument italic text-zinc-600 dark:text-zinc-400 tracking-normal leading-relaxed py-1"
                                 texts={[
                                     "crafting interfaces that feel alive.",
                                     "designing logic with soul.",

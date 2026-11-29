@@ -37,7 +37,7 @@ const ClientLayout = ({ children }) => {
                 <Navbar />
             </div>
             <div className="min-h-screen text-gray-600 dark:text-gray-400 font-inter selection:bg-gray-900 selection:text-white pb-8">
-                <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 relative z-10 w-full">
+                <main className="max-w-7xl mx-auto px-3 sm:px-6 pt-20 sm:pt-24 relative z-10 w-full">
                     <motion.div
                         initial="hidden"
                         whileInView="visible"

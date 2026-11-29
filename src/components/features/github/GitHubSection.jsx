@@ -152,17 +152,17 @@ const GitHubSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex justify-between items-end mb-12 border-b border-black/5 dark:border-white/5 pb-8"
+                    className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 sm:gap-0 mb-8 sm:mb-12 border-b border-black/5 dark:border-white/5 pb-6 sm:pb-8"
                 >
                     <div className="space-y-1">
                         <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-gray-400 block">
                             Open Source
                         </span>
                         <div className="flex items-baseline gap-3">
-                            <h2 className="text-4xl md:text-5xl font-instrument italic font-normal text-gray-900 dark:text-white tracking-tight">
-                                GitHub <span className="font-inter not-italic font-light text-gray-500 dark:text-gray-400 text-3xl md:text-4xl">Activity</span>
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-instrument italic font-normal text-gray-900 dark:text-white tracking-tight">
+                                GitHub <span className="font-inter not-italic font-light text-gray-500 dark:text-gray-400 text-2xl sm:text-3xl md:text-4xl">Activity</span>
                             </h2>
-                            <span className="text-lg font-mono text-gray-500 dark:text-gray-600 hidden sm:block">@{username}</span>
+                            <span className="text-base sm:text-lg font-mono text-gray-500 dark:text-gray-600 hidden sm:block">@{username}</span>
                         </div>
                     </div>
 
@@ -181,7 +181,7 @@ const GitHubSection = () => {
                 </motion.div>
 
                 {/* Content Card */}
-                <div className="relative p-6 md:p-10 rounded-[2.5rem] border border-black/4 dark:border-white/4 bg-white/70 dark:bg-black/40 backdrop-blur-md shadow-[0_32px_64px_-16px_rgba(0,0,0,0.06)] overflow-hidden group">
+                <div className="relative p-4 sm:p-6 md:p-10 rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] border border-black/4 dark:border-white/4 bg-white/70 dark:bg-black/40 backdrop-blur-md shadow-[0_32px_64px_-16px_rgba(0,0,0,0.06)] overflow-hidden group">
                     {/* Background Glow */}
                     <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/5 dark:bg-emerald-500/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10"></div>
 
@@ -202,18 +202,22 @@ const GitHubSection = () => {
                                 blockMargin={3}
                                 className="w-full"
                             >
-                                <ContributionGraphCalendar>
-                                    {({ activity, dayIndex, weekIndex }) => (
-                                        <ContributionGraphBlock
-                                            activity={activity}
-                                            dayIndex={dayIndex}
-                                            weekIndex={weekIndex}
-                                            onMouseEnter={(e) => handleMouseEnter(e, activity)}
-                                            onMouseLeave={handleMouseLeave}
-                                            className="cursor-pointer transition-all duration-300 hover:opacity-80 rounded-xs"
-                                        />
-                                    )}
-                                </ContributionGraphCalendar>
+                                <div className="w-full overflow-x-auto pb-2 -mx-2 px-2 scrollbar-thin">
+                                    <div className="min-w-[650px] md:min-w-0">
+                                        <ContributionGraphCalendar>
+                                            {({ activity, dayIndex, weekIndex }) => (
+                                                <ContributionGraphBlock
+                                                    activity={activity}
+                                                    dayIndex={dayIndex}
+                                                    weekIndex={weekIndex}
+                                                    onMouseEnter={(e) => handleMouseEnter(e, activity)}
+                                                    onMouseLeave={handleMouseLeave}
+                                                    className="cursor-pointer transition-all duration-300 hover:opacity-80 rounded-xs"
+                                                />
+                                            )}
+                                        </ContributionGraphCalendar>
+                                    </div>
+                                </div>
 
                                 {/* Custom Footer */}
                                 <div className="flex flex-col sm:flex-row items-center justify-between mt-10 pt-6 border-t border-black/5 dark:border-white/5 w-full gap-4">
