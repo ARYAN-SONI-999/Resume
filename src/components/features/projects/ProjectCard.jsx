@@ -214,176 +214,179 @@ const ProjectDetailsModal = ({ project, shortTitle, stackItems, isOpen, onClose 
         };
     }, [isOpen, onClose]);
 
-    if (!isOpen) return null;
-
     const hasGallery = project.images && project.images.length > 0;
     const currentImg = hasGallery ? project.images[activeImgIndex] : project.img;
 
     return (
         <AnimatePresence>
-            <div className="fixed inset-0 z-99999 flex items-center justify-center p-4 md:p-6 overflow-y-auto">
-                {/* Backdrop */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onClick={onClose}
-                    className="fixed inset-0 bg-black/80 backdrop-blur-md"
-                />
+            {isOpen && (
+                <div className="fixed inset-0 z-99999 flex items-center justify-center p-4 md:p-6 overflow-y-auto">
+                    {/* Backdrop */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={onClose}
+                        className="fixed inset-0 bg-black/80 backdrop-blur-md"
+                    />
 
-                {/* Modal Container */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative w-full max-w-3xl bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-3xl shadow-2xl overflow-hidden z-10 my-6 max-h-[90vh] flex flex-col"
-                >
-                    {/* Header Banner / Image Viewer */}
-                    <div className="relative w-full h-56 md:h-72 bg-zinc-950 flex flex-col justify-between p-4 md:p-6 shrink-0 overflow-hidden border-b border-zinc-800">
-                        {currentImg ? (
-                            <div className="absolute inset-0 w-full h-full bg-zinc-950 flex items-center justify-center">
-                                <Image
-                                    src={currentImg}
-                                    alt={`${project.title} screenshot ${activeImgIndex + 1}`}
-                                    fill
-                                    unoptimized
-                                    sizes="(max-width: 768px) 100vw, 800px"
-                                    className="object-contain"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/90 via-transparent to-black/40 pointer-events-none" />
-                            </div>
-                        ) : (
-                            <div className={`absolute inset-0 w-full h-full bg-gradient-to-br ${project.gradient || 'from-zinc-700 to-zinc-900'}`} />
-                        )}
-
-                        {/* Top Bar Controls */}
-                        <div className="flex items-center justify-between w-full z-10">
-                            <span className="text-[10px] font-mono tracking-widest text-white uppercase px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 shadow-md">
-                                {project.role}
-                            </span>
-                            <button
-                                onClick={onClose}
-                                className="p-2 rounded-full bg-black/60 text-white/90 hover:text-white hover:bg-black/90 transition-all cursor-pointer backdrop-blur-md shadow-md"
-                                aria-label="Close"
-                            >
-                                <X size={18} />
-                            </button>
-                        </div>
-
-                        {/* Short Title overlay */}
-                        <div className="z-10 mt-auto">
-                            <h2 className="text-3xl md:text-4xl font-instrument italic text-white drop-shadow-lg">
-                                {shortTitle}
-                            </h2>
-                        </div>
-                    </div>
-
-                    {/* Gallery Thumbnail Strip (if screenshots available) */}
-                    {hasGallery && (
-                        <div className="p-3 bg-zinc-950 border-b border-zinc-800 flex items-center gap-2 overflow-x-auto shrink-0 scrollbar-thin">
-                            {project.images.map((imgUrl, i) => (
-                                <button
-                                    key={i}
-                                    onClick={() => setActiveImgIndex(i)}
-                                    className={`relative w-20 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${activeImgIndex === i ? 'border-emerald-500 scale-105 shadow-md' : 'border-zinc-800 opacity-60 hover:opacity-100'}`}
-                                >
+                    {/* Modal Container */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative w-full max-w-3xl bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-3xl shadow-2xl overflow-hidden z-10 my-6 max-h-[90vh] flex flex-col"
+                    >
+                        {/* Header Banner / Image Viewer */}
+                        <div className="relative w-full h-56 md:h-72 bg-zinc-950 flex flex-col justify-between p-4 md:p-6 shrink-0 overflow-hidden border-b border-zinc-800">
+                            {currentImg ? (
+                                <div className="absolute inset-0 w-full h-full bg-zinc-950 flex items-center justify-center">
                                     <Image
-                                        src={imgUrl}
-                                        alt={`Thumb ${i + 1}`}
+                                        src={currentImg}
+                                        alt={`${project.title} screenshot ${activeImgIndex + 1}`}
                                         fill
                                         unoptimized
-                                        sizes="80px"
-                                        className="object-cover"
+                                        sizes="(max-width: 768px) 100vw, 800px"
+                                        className="object-contain"
                                     />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/90 via-transparent to-black/40 pointer-events-none" />
+                                </div>
+                            ) : (
+                                <div className={`absolute inset-0 w-full h-full bg-gradient-to-br ${project.gradient || 'from-zinc-700 to-zinc-900'}`} />
+                            )}
+
+                            {/* Top Bar Controls */}
+                            <div className="flex items-center justify-between w-full z-10">
+                                <span className="text-[10px] font-mono tracking-widest text-white uppercase px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 shadow-md">
+                                    {project.role}
+                                </span>
+                                <button
+                                    onClick={onClose}
+                                    className="p-2 rounded-full bg-black/60 text-white/90 hover:text-white hover:bg-black/90 transition-all cursor-pointer backdrop-blur-md shadow-md"
+                                    aria-label="Close"
+                                >
+                                    <X size={18} />
                                 </button>
-                            ))}
-                        </div>
-                    )}
+                            </div>
 
-                    {/* Content Body */}
-                    <div className="p-6 md:p-8 overflow-y-auto space-y-6 flex-1 text-left">
-                        {/* Full Title & Description */}
-                        <div>
-                            <h3 className="text-xl md:text-2xl font-instrument italic text-white leading-snug mb-3">
-                                {project.title}
-                            </h3>
-                            <p className="text-sm font-inter text-zinc-300 font-light leading-relaxed">
-                                {project.description}
-                            </p>
+                            {/* Short Title overlay */}
+                            <div className="z-10 mt-auto">
+                                <h2 className="text-3xl md:text-4xl font-instrument italic text-white drop-shadow-lg">
+                                    {shortTitle}
+                                </h2>
+                            </div>
                         </div>
 
-                        {/* Key Technical Features */}
-                        {project.features && project.features.length > 0 && (
-                            <div className="space-y-3 pt-3 border-t border-zinc-800/80">
-                                <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 font-semibold flex items-center gap-2">
-                                    <Sparkles size={14} /> Key Technical Highlights
-                                </h4>
-                                <ul className="space-y-2.5">
-                                    {project.features.map((feat, idx) => (
-                                        <li key={idx} className="flex items-start gap-3 text-xs md:text-sm font-inter text-zinc-300 font-light">
-                                            <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                                            <span>{feat}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+                        {/* Gallery Thumbnail Strip (if screenshots available) */}
+                        {hasGallery && (
+                            <div className="p-3 bg-zinc-950 border-b border-zinc-800 flex items-center gap-2 overflow-x-auto shrink-0 scrollbar-thin">
+                                {project.images.map((imgUrl, i) => (
+                                    <button
+                                        key={i}
+                                        onClick={() => setActiveImgIndex(i)}
+                                        className={`relative w-20 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${activeImgIndex === i ? 'border-emerald-500 scale-105 shadow-md' : 'border-zinc-800 opacity-60 hover:opacity-100'}`}
+                                    >
+                                        <Image
+                                            src={imgUrl}
+                                            alt={`Thumb ${i + 1}`}
+                                            fill
+                                            unoptimized
+                                            sizes="80px"
+                                            className="object-cover"
+                                        />
+                                    </button>
+                                ))}
                             </div>
                         )}
 
-                        {/* Complete Technologies Used */}
-                        <div className="space-y-3 pt-3 border-t border-zinc-800/80">
-                            <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 font-semibold">
-                                Technologies & Tools
-                            </h4>
-                            <div className="flex flex-wrap gap-2">
-                                {stackItems.map((tech, idx) => (
-                                    <div key={idx} className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-xs font-medium text-zinc-200">
-                                        {typeof tech.icon === 'function' ? (
-                                            <tech.icon size={14} style={tech.color ? { color: tech.color } : undefined} />
-                                        ) : typeof tech.icon === 'string' ? (
-                                            <img src={tech.icon} alt={tech.name} className="w-3.5 h-3.5 object-contain" />
-                                        ) : null}
-                                        <span>{tech.name}</span>
-                                    </div>
-                                ))}
+                        {/* Content Body */}
+                        <div className="p-6 md:p-8 overflow-y-auto space-y-6 flex-1 text-left">
+                            {/* Full Title & Description */}
+                            <div>
+                                <h3 className="text-xl md:text-2xl font-instrument italic text-white leading-snug mb-3">
+                                    {project.title}
+                                </h3>
+                                <p className="text-sm font-inter text-zinc-300 font-light leading-relaxed">
+                                    {project.description}
+                                </p>
+                            </div>
+
+                            {/* Key Technical Features */}
+                            {project.features && project.features.length > 0 && (
+                                <div className="space-y-3 pt-3 border-t border-zinc-800/80">
+                                    <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 font-semibold flex items-center gap-2">
+                                        <Sparkles size={14} /> Key Technical Highlights
+                                    </h4>
+                                    <ul className="space-y-2.5">
+                                        {project.features.map((feat, idx) => (
+                                            <li key={idx} className="flex items-start gap-3 text-xs md:text-sm font-inter text-zinc-300 font-light">
+                                                <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                                                <span>{feat}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {/* Complete Technologies Used */}
+                            <div className="space-y-3 pt-3 border-t border-zinc-800/80">
+                                <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 font-semibold">
+                                    Technologies & Tools
+                                </h4>
+                                <div className="flex flex-wrap gap-2">
+                                    {stackItems.map((tech, idx) => {
+                                        const isComponent = typeof tech.icon === 'function' || (typeof tech.icon === 'object' && tech.icon !== null && !('src' in tech.icon));
+                                        return (
+                                            <div key={idx} className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-xs font-medium text-zinc-200">
+                                                {isComponent ? (
+                                                    <tech.icon size={14} style={tech.color ? { color: tech.color } : undefined} />
+                                                ) : typeof tech.icon === 'string' || (tech.icon && tech.icon.src) ? (
+                                                    <img src={typeof tech.icon === 'string' ? tech.icon : tech.icon.src} alt={tech.name} className="w-3.5 h-3.5 object-contain" />
+                                                ) : null}
+                                                <span>{tech.name}</span>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Modal Footer */}
-                    <div className="p-4 md:p-6 bg-zinc-950/80 border-t border-zinc-800 flex items-center justify-between shrink-0 gap-3">
-                        <div className="flex flex-wrap items-center gap-3">
-                            {project.live && (
-                                <a
-                                    href={project.live}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition-all shadow-md hover:scale-105"
-                                >
-                                    <ExternalLink size={15} /> Deployed Website
-                                </a>
-                            )}
-                            {project.github && (
-                                <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs transition-all border border-zinc-700"
-                                >
-                                    <Github size={15} /> View Code on GitHub
-                                </a>
-                            )}
+                        {/* Modal Footer */}
+                        <div className="p-4 md:p-6 bg-zinc-950/80 border-t border-zinc-800 flex items-center justify-between shrink-0 gap-3">
+                            <div className="flex flex-wrap items-center gap-3">
+                                {project.live && (
+                                    <a
+                                        href={project.live}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition-all shadow-md hover:scale-105"
+                                    >
+                                        <ExternalLink size={15} /> Deployed Website
+                                    </a>
+                                )}
+                                {project.github && (
+                                    <a
+                                        href={project.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs transition-all border border-zinc-700"
+                                    >
+                                        <Github size={15} /> View Code on GitHub
+                                    </a>
+                                )}
+                            </div>
+
+                            <button
+                                onClick={onClose}
+                                className="px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                            >
+                                Close [ESC]
+                            </button>
                         </div>
-
-                        <button
-                            onClick={onClose}
-                            className="px-4 py-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                        >
-                            Close [ESC]
-                        </button>
-                    </div>
-                </motion.div>
-            </div>
+                    </motion.div>
+                </div>
+            )}
         </AnimatePresence>
     );
 };

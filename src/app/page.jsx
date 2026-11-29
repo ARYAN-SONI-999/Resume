@@ -2,7 +2,7 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 // --- Components ---
 import Header from '../components/features/header/Header';
@@ -55,7 +55,7 @@ export default function Home() {
     };
 
     return (
-        <motion.main
+        <motion.div
             initial="hidden"
             animate="visible"
             variants={containerVariants}
@@ -82,6 +82,6 @@ export default function Home() {
             <motion.div variants={itemVariants}>
                 <TechStack />
             </motion.div>
-        </motion.main>
+        </motion.div>
     );
 }

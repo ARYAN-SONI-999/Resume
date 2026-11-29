@@ -1,3 +1,4 @@
+'use client';
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -8,7 +9,7 @@ import {
     useMotionValue,
     useVelocity,
     useAnimationFrame
-} from "framer-motion";
+} from "motion/react";
 import { techStack } from "../../../data/portfolioData";
 import { cn } from "../../../lib/utils";
 
@@ -123,7 +124,6 @@ function ParallaxLoop({ children, baseVelocity = 100 }) {
     );
 }
 
-// import { Cpu, Sparkles } from 'lucide-react';
 
 const TechStack = () => {
     const firstRow = techStack.slice(0, Math.ceil(techStack.length / 2));

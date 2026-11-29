@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
@@ -28,7 +28,7 @@ export default function AllProjects() {
     };
 
     return (
-        <main className="min-h-screen pt-5">
+        <div className="min-h-screen pt-5">
             <div className="max-w-4xl mx-auto px-6">
 
                 {/* Header Section */}
@@ -101,6 +101,6 @@ export default function AllProjects() {
                 </motion.div>
 
             </div>
-        </main>
+        </div>
     );
 }

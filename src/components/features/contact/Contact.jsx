@@ -2,9 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Github, Twitter, Linkedin, Mail, FileText, Check, Copy, ExternalLink, ArrowUpRight, Instagram, Calendar, MessageCircleMore } from 'lucide-react';
+import { Check, Copy, ExternalLink, ArrowUpRight, Calendar, MessageCircleMore } from 'lucide-react';
 import GithubIcon from '../../icons/GithubIcon';
-import TwitterIcon from '../../icons/TwitterIcon';
 import LinkedinIcon from '../../icons/LinkedinIcon';
 import InstagramIcon from '../../icons/InstagramIcon';
 import GmailIcon from '../../icons/GmailIcon';
@@ -126,9 +125,26 @@ const SocialPill = ({ link }) => {
     const handleAction = (e) => {
         if (link.type === 'copy') {
             e.preventDefault();
-            navigator.clipboard.writeText(link.content);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
+            navigator.clipboard.writeText(link.content).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            }).catch(() => {
+                // Fallback: execCommand for HTTP or permission-denied environments
+                try {
+                    const el = document.createElement('textarea');
+                    el.value = link.content;
+                    el.style.position = 'fixed';
+                    el.style.opacity = '0';
+                    document.body.appendChild(el);
+                    el.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(el);
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                } catch (_) {
+                    // If both fail silently, do nothing
+                }
+            });
         }
     };
 

@@ -5,12 +5,8 @@ import 'lenis/dist/lenis.css';
 
 const SmoothScroll = () => {
     useEffect(() => {
-        // Disable smooth scroll on mobile for better performance
         const isMobile = window.innerWidth < 768;
-
-        if (isMobile) {
-            return; // Exit early on mobile devices
-        }
+        if (isMobile) return;
 
         const lenis = new Lenis({
             duration: 1.2,
@@ -23,14 +19,15 @@ const SmoothScroll = () => {
             touchMultiplier: 2,
         });
 
+        let rafId;
         function raf(time) {
             lenis.raf(time);
-            requestAnimationFrame(raf);
+            rafId = requestAnimationFrame(raf);
         }
-
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
 
         return () => {
+            cancelAnimationFrame(rafId);
             lenis.destroy();
         };
     }, []);

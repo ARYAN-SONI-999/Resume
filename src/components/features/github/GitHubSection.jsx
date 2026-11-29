@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
-import { Github, ArrowUpRight, Loader2 } from 'lucide-react';
+import { ArrowUpRight, Loader2 } from 'lucide-react';
 import { useTheme } from '../../../context/ThemeContext';
 import {
     ContributionGraph,
@@ -32,6 +34,14 @@ const PortalTooltip = ({ activity, position }) => {
         </div>,
         document.body
     );
+};
+
+const getLevel = (count) => {
+    if (count === 0) return 0;
+    if (count < 3) return 1;
+    if (count < 6) return 2;
+    if (count < 10) return 3;
+    return 4;
 };
 
 const GitHubSection = () => {
@@ -73,30 +83,29 @@ const GitHubSection = () => {
 
     const theme = currentTheme === 'dark' ? darkTheme : lightTheme;
 
-    const getLevel = (count) => {
-        if (count === 0) return 0;
-        if (count < 3) return 1;
-        if (count < 6) return 2;
-        if (count < 10) return 3;
-        return 4;
-    };
-
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
         const fetchData = async () => {
             try {
-                const res = await fetch('/api/github');
-                if (!res.ok) return;
-                const data = await res.json();
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000);
 
+                const res = await fetch('/api/github', { signal: controller.signal });
+                clearTimeout(timeoutId);
+
+                if (!res.ok) {
+                    setError(true);
+                    return;
+                }
+                const data = await res.json();
                 if (data && Array.isArray(data.contributions)) {
                     setContributionData(data.contributions);
                     setTotalContributions(data.totalContributions || 0);
                 }
             } catch (err) {
-                // Silently handle any network errors
+                setError(true);
             } finally {
                 setLoading(false);
             }

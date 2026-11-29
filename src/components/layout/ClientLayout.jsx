@@ -10,23 +10,6 @@ import Footer from './Footer/Footer';
 import QuoteSection from './Footer/QuoteSection';
 
 const ClientLayout = ({ children }) => {
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
-        }
-    };
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.3 }
-        }
-    };
-
     return (
         <>
             <SmoothScroll />
@@ -68,18 +51,20 @@ const ClientLayout = ({ children }) => {
                 </main>
             </div>
 
-            <motion.div
-                initial="hidden"
-                animate="visible"
-                variants={containerVariants}
-                className="space-y-20 max-w-3xl mx-auto mt-25"
-            >
+            <div className="space-y-20 max-w-3xl mx-auto mt-25">
 
                 <motion.div
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    variants={itemVariants}
+                    variants={{
+                        hidden: { opacity: 0, y: 30 },
+                        visible: {
+                            opacity: 1,
+                            y: 0,
+                            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
+                        }
+                    }}
                 >
                     <Contact />
                 </motion.div>
@@ -88,12 +73,19 @@ const ClientLayout = ({ children }) => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    variants={itemVariants}
+                    variants={{
+                        hidden: { opacity: 0, y: 30 },
+                        visible: {
+                            opacity: 1,
+                            y: 0,
+                            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
+                        }
+                    }}
                 >
                     <QuoteSection />
                     <Footer />
                 </motion.div>
-            </motion.div>
+            </div>
         </>
     );
 };

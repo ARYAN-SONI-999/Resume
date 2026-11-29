@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import Link from 'next/link';
 import { useTheme } from '../../../context/ThemeContext';
-import { Search, Menu, Sun, Moon } from 'lucide-react';
+import { Menu, Sun, Moon } from 'lucide-react';
 import Logo from '../../ui/Logo';
 import MobileMenu from './MobileMenu'; // Import Mobile Menu
 import { socialLinks } from '../../../data/portfolioData';
@@ -19,21 +19,12 @@ import MoonIcon from '../../icons/MoonIcon';
 
 const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
-    const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
 
     // Keyboard shortcut to toggle search
     React.useEffect(() => {
         setMounted(true);
-        const handleKeyDown = (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-                e.preventDefault();
-                setIsSearchOpen(prev => !prev);
-            }
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
 
     const navLinks = [

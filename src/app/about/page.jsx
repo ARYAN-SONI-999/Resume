@@ -1,6 +1,6 @@
 'use client';
 import React from 'react'
-import { motion } from "framer-motion"
+import { motion } from 'motion/react';
 
 import Experience from '../../components/features/experience/Experience';
 import Education from '../../components/features/education/Education';
@@ -8,7 +8,7 @@ import AboutHero from '../../components/features/about/AboutHero';
 import BeyondCode from '../../components/features/about/BeyondCode';
 
 
-const page = () => {
+const AboutPage = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30, filter: 'blur(10px)' },
@@ -29,7 +29,7 @@ const page = () => {
   };
 
   return (
-    <motion.main
+    <motion.div
       initial="hidden"
       animate="visible"
       variants={containerVariants}
@@ -50,8 +50,8 @@ const page = () => {
       <motion.div variants={itemVariants}>
         <BeyondCode />
       </motion.div>
-    </motion.main>
+    </motion.div>
   )
 }
 
-export default page
+export default AboutPage;

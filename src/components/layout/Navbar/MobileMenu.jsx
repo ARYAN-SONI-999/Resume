@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Link from 'next/link';
-import { X, ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { X, ArrowUpRight } from 'lucide-react';
 import Logo from '../../ui/Logo';
 
 const MobileMenu = ({ isOpen, onClose, navLinks, iconLinks, theme, toggleTheme }) => {

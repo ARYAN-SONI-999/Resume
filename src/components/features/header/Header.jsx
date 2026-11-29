@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { MapPin, Building2, ExternalLink, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../../../context/ThemeContext';
 import VerifiedBadge from '../../ui/VerifiedBadge';
 import Tooltip from '../../ui/Tooltip';
@@ -13,7 +12,7 @@ import Link from 'next/link';
 const Header = () => {
     // State for dynamic time
     const [currentTime, setCurrentTime] = useState("GMT+5:30");
-    const { theme, toggleTheme } = useTheme();
+    const { theme } = useTheme();
 
     // Effect to update time every minute (Asia/Kolkata)
     useEffect(() => {
@@ -34,9 +33,6 @@ const Header = () => {
 
         return () => clearInterval(interval);
     }, []);
-
-    // Google Maps Link for Ahmedabad
-    const mapLink = "https://www.google.com/maps/place/Ahmedabad,+Gujarat,+India";
 
     return (
         <motion.section
