@@ -1,7 +1,5 @@
 export default function sitemap() {
-    const baseUrl = 'https://shivammer.me'; // Replace with actual domain
-
-    // Get current date for lastModified
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aryanfichadiya.vercel.app';
     const lastModified = new Date();
 
     return [

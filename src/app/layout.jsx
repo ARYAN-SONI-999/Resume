@@ -7,7 +7,7 @@ import { inter, instrumentSerif, playfairDisplay } from './fonts';
 
 
 export const metadata = {
-    metadataBase: new URL('https://github.com/ARYAN-SONI-999'),
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://aryanfichadiya.vercel.app'),
     title: {
         default: 'Aryan Fichadiya — Full Stack & AI Developer',
         template: '%s | Aryan Fichadiya'
@@ -19,7 +19,7 @@ export const metadata = {
     openGraph: {
         type: 'website',
         locale: 'en_US',
-        url: 'https://github.com/ARYAN-SONI-999',
+        url: 'https://aryanfichadiya.vercel.app',
         title: 'Aryan Fichadiya — Full Stack & AI Developer',
         description: 'Building full-stack applications, AI-powered tools, and data-driven solutions. Explore my projects and engineering journey.',
         siteName: 'Aryan Fichadiya',
@@ -83,6 +83,13 @@ export default function RootLayout({ children }) {
                         `,
                     }}
                 />
+            </head>
+            <body className="antialiased">
+                <Providers>
+                    <ClientLayout>
+                        {children}
+                    </ClientLayout>
+                </Providers>
                 <Script
                     async
                     src="https://www.googletagmanager.com/gtag/js?id=G-92FT4Y8L8T"
@@ -97,13 +104,6 @@ export default function RootLayout({ children }) {
                         gtag('config', 'G-92FT4Y8L8T');
                     `}
                 </Script>
-            </head>
-            <body className="antialiased">
-                <Providers>
-                    <ClientLayout>
-                        {children}
-                    </ClientLayout>
-                </Providers>
             </body>
         </html>
     );
